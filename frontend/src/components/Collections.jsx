@@ -1,6 +1,18 @@
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
-import { Candy, Gift, CookingPot } from "lucide-react";
+import CollectionCard from "./CollectionCard";
+
+import chocolateImage from
+  "../assets/images/collection-chocolate.webp";
+
+import candyImage from
+  "../assets/images/collection-candy.webp";
+
+import islamicImage from
+  "../assets/images/collection-islamic.webp";
 
 import "../styles/Collections.css";
 
@@ -8,25 +20,43 @@ const collections = [
   {
     id: 1,
     title: "Chocolate Items",
+
     description:
-      "Discover rich truffles, premium pralines and handcrafted chocolates.",
-    icon: CookingPot,
+      "Rose-pistachio truffles, luxury pralines and beautifully wrapped chocolate gift boxes.",
+
+    image: chocolateImage,
+
+    alt: "Luxury chocolate gift box with assorted pralines",
+
+    category: "chocolate",
   },
 
   {
     id: 2,
     title: "Candy & Confections",
+
     description:
-      "Explore Turkish delights, colourful candies and traditional sweets.",
-    icon: Candy,
+      "Delicate Turkish delights, rosewater sweets and colourful handcrafted confections.",
+
+    image: candyImage,
+
+    alt: "Rose Turkish delights and pastel wrapped sweets",
+
+    category: "candy",
   },
 
   {
     id: 3,
     title: "Islamic Gifts",
+
     description:
-      "Discover elegant prayer mats, pearl tasbihs and meaningful gifts.",
-    icon: Gift,
+      "Elegant prayer mats, pearl tasbihs and meaningful gifts for every special occasion.",
+
+    image: islamicImage,
+
+    alt: "Blush velvet prayer mat and pearl tasbih",
+
+    category: "islamic",
   },
 ];
 
@@ -35,73 +65,49 @@ function Collections() {
 
   return (
     <section className="collections" id="products">
+
       <div className="container">
 
         <motion.div
           className="collection-heading"
+
           initial={
             reduceMotion
               ? false
-              : { opacity: 0, y: 50 }
+              : { opacity: 0, y: 40 }
           }
+
           whileInView={{
             opacity: 1,
             y: 0,
           }}
+
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+
+          transition={{
+            duration: reduceMotion ? 0 : 0.8,
+          }}
         >
           <span>Curated Aisles</span>
 
           <h2>Shop by Collection</h2>
+
         </motion.div>
 
         <div className="collection-grid">
 
-          {collections.map((collection, index) => {
-            const Icon = collection.icon;
-
-            return (
-              <motion.article
-                key={collection.id}
-                className="collection-card"
-
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 60 }
-                }
-
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-
-                viewport={{
-                  once: true,
-                  amount: 0.2,
-                }}
-
-                transition={{
-                  duration: reduceMotion ? 0 : 0.7,
-                  delay: reduceMotion ? 0 : index * 0.2,
-                }}
-              >
-                <div className="collection-icon">
-                  <Icon size={48} />
-                </div>
-
-                <h3>{collection.title}</h3>
-
-                <p>{collection.description}</p>
-
-              </motion.article>
-            );
-          })}
+          {collections.map((collection, index) => (
+            <CollectionCard
+              key={collection.id}
+              collection={collection}
+              index={index}
+            />
+          ))}
 
         </div>
 
       </div>
+
     </section>
   );
 }
