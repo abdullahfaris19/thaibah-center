@@ -1,0 +1,43 @@
+/* Floating objects */
+
+.floating-item {
+  position: absolute;
+
+  width: var(--item-size);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.floating-item img {
+  width: 100%;
+  height: auto;
+
+  display: block;
+
+  filter: drop-shadow(
+    0 10px 12px rgba(83, 31, 50, 0.16)
+  );
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .floating-item {
+    width: calc(var(--item-size) * 0.75);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .floating-item {
+    width: calc(var(--item-size) * 0.55);
+  }
+
+  .floating-item img {
+    filter: drop-shadow(
+      0 5px 8px rgba(83, 31, 50, 0.12)
+    );
+  }
+}
