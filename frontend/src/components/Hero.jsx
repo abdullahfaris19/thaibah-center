@@ -9,7 +9,7 @@ import {
 
 import { Gift, ShoppingBag } from "lucide-react";
 
-import hamper from "../assets/images/hamper.png";
+import hamper from "../assets/images/hamper.webp";
 
 import "../styles/Hero.css";
 

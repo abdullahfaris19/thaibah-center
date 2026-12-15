@@ -4,8 +4,8 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-import chocolate from "../assets/images/chocolate.png";
-import petal from "../assets/images/petal.png";
+import chocolate from "../assets/images/chocolate.webp";
+import petal from "../assets/images/petal.webp";
 
 import "../styles/FloatingElements.css";
 
