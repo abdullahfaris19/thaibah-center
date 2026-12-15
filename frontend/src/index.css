@@ -1,11 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* Brand colours */
+
+:root {
+  --primary: #961650;
+  --primary-dark: #70103c;
+  --light-pink: #fff0f3;
+  --soft-pink: #ffe1eb;
+  --background: #fffafa;
+  --gold: #a98232;
+  --white: #ffffff;
+  --text-dark: #28151e;
+  --text-light: #69535d;
+  --border: #ead5dc;
+
+  /* Typography */
+
+  --heading-font: "Cormorant Garamond", serif;
+  --body-font: "DM Sans", sans-serif;
+}
+
+/* Reset browser styles */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #fff0f3;
-  color: #961650;
-  font-family: Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text-dark);
+  font-family: var(--body-font);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Common page container */
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Accessibility for animations */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
