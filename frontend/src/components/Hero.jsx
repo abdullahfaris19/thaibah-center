@@ -1,3 +1,4 @@
+import useHeroScroll from "../hooks/useHeroScroll";
 import {
   motion,
   useMotionValue,
@@ -14,7 +15,9 @@ import "../styles/Hero.css";
 
 import FloatingElements from "./FloatingElements";
 
+
 function Hero() {
+    const heroRef = useHeroScroll();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -65,7 +68,11 @@ function Hero() {
   }
 
   return (
-    <section className="hero" id="home">
+    <section
+  className="hero"
+  id="home"
+  ref={heroRef}
+>
 
       {/* Background decoration */}
 
