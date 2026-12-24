@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { Link, NavLink } from "react-router";
+
 import {
   Search,
   UserRound,
@@ -37,42 +39,55 @@ function Header() {
 
           {/* Brand Logo */}
 
-          <a href="#home" className="logo">
+          <Link
+  to="/"
+  className="logo"
+  onClick={() => setMenuOpen(false)}
+>
             <div className="logo-icon">T</div>
 
             <div className="logo-text">
               <h2>Thaibah Center</h2>
               <span>Sweet Moments</span>
             </div>
-          </a>
+          </Link>
 
           {/* Navigation Links */}
 
           <nav
-            id="main-menu"
-            className={`nav-links ${menuOpen ? "open" : ""}`}
-            aria-label="Main navigation"
-          >
-            <a href="#home" className="active"
-              onClick={() => setMenuOpen(false)}>
-              Home
-            </a>
+  id="main-menu"
+  className={`nav-links ${menuOpen ? "open" : ""}`}
+  aria-label="Main navigation"
+>
+  <NavLink
+    to="/"
+    end
+    onClick={() => setMenuOpen(false)}
+  >
+    Home
+  </NavLink>
 
-            <a href="#products"
-              onClick={() => setMenuOpen(false)}>
-              Products
-            </a>
+  <NavLink
+    to="/products"
+    onClick={() => setMenuOpen(false)}
+  >
+    Products
+  </NavLink>
 
-            <a href="#services"
-              onClick={() => setMenuOpen(false)}>
-              Help & Services
-            </a>
+  <NavLink
+    to="/services"
+    onClick={() => setMenuOpen(false)}
+  >
+    Help & Services
+  </NavLink>
 
-            <a href="#contact"
-              onClick={() => setMenuOpen(false)}>
-              Contact & About
-            </a>
-          </nav>
+  <NavLink
+    to="/contact"
+    onClick={() => setMenuOpen(false)}
+  >
+    Contact & About
+  </NavLink>
+</nav>
 
           {/* Action Buttons */}
 
@@ -86,19 +101,26 @@ function Header() {
               <Search size={20} />
             </button>
 
-            <button className="login-btn" disabled>
-              <UserRound size={18} />
-              <span>Login / Register</span>
-            </button>
+            <Link
+  to="/login"
+  className="login-btn"
+  onClick={() => setMenuOpen(false)}
+>
+  <UserRound size={18} />
 
-            <button
-              className="cart-btn"
-              aria-label="Shopping bag, 0 items"
-              disabled
-            >
-              <ShoppingBag size={20} />
-              <span>0</span>
-            </button>
+  <span>Login / Register</span>
+</Link>
+
+            <Link
+  to="/cart"
+  className="cart-btn"
+  aria-label="Shopping bag, 0 items"
+  onClick={() => setMenuOpen(false)}
+>
+  <ShoppingBag size={20} />
+
+  <span>0</span>
+</Link>
 
             {/* Mobile Menu */}
 

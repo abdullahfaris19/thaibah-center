@@ -1,4 +1,5 @@
 import useHeroScroll from "../hooks/useHeroScroll";
+import { Link } from "react-router";
 import {
   motion,
   useMotionValue,
@@ -15,6 +16,7 @@ import "../styles/Hero.css";
 
 import FloatingElements from "./FloatingElements";
 
+const MotionLink = motion.create(Link);
 
 function Hero() {
     const heroRef = useHeroScroll();
@@ -144,33 +146,27 @@ function Hero() {
             }}
           >
 
-            <motion.a
-              href="#products"
-              className="primary-btn"
-              whileHover={reduceMotion ? {} : {
-                scale: 1.05,
-              }}
-              whileTap={reduceMotion ? {} : {
-                scale: 0.95,
-              }}
-            >
-              <ShoppingBag size={19} />
-              Explore Collections
-            </motion.a>
+            <MotionLink
+  to="/products"
+  className="primary-btn"
+  whileHover={reduceMotion ? {} : { scale: 1.05 }}
+  whileTap={reduceMotion ? {} : { scale: 0.95 }}
+>
+  <ShoppingBag size={19} />
 
-            <motion.a
-              href="#services"
-              className="secondary-btn"
-              whileHover={reduceMotion ? {} : {
-                scale: 1.05,
-              }}
-              whileTap={reduceMotion ? {} : {
-                scale: 0.95,
-              }}
-            >
-              <Gift size={19} />
-              Custom Gift Hampers
-            </motion.a>
+  Explore Collections
+</MotionLink>
+
+<MotionLink
+  to="/services"
+  className="secondary-btn"
+  whileHover={reduceMotion ? {} : { scale: 1.05 }}
+  whileTap={reduceMotion ? {} : { scale: 0.95 }}
+>
+  <Gift size={19} />
+
+  Custom Gift Hampers
+</MotionLink>
 
           </motion.div>
 

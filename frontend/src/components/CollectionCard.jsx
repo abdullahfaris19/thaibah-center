@@ -6,6 +6,8 @@ import {
   useReducedMotion,
 } from "motion/react";
 
+import { Link } from "react-router";
+
 function CollectionCard({ collection, index }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -113,10 +115,18 @@ function CollectionCard({ collection, index }) {
         {/* Collection information */}
 
         <div className="collection-content">
-          <h3>{collection.title}</h3>
+  <h3>{collection.title}</h3>
 
-          <p>{collection.description}</p>
-        </div>
+  <p>{collection.description}</p>
+
+  <Link
+    to={`/products?category=${collection.category}`}
+    className="collection-link"
+    aria-label={`Browse ${collection.title}`}
+  >
+    Browse Collection
+  </Link>
+</div>
 
       </motion.article>
     </motion.div>
